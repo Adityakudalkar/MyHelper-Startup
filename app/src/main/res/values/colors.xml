@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Primary Brand Colors (Deep Trust Blue & High-Contrast Amber Accent) -->
+    <color name="brand_primary">#1565C0</color>
+    <color name="brand_primary_dark">#0D47A1</color>
+    <color name="brand_surface">#F8FAFC</color>
+    <color name="card_background">#FFFFFF</color>
+
+    <!-- Text & Icon Contrast -->
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="outline_stroke">#CBD5E1</color>
+    <color name="error_red">#DC2626</color>
 </resources>
