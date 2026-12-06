@@ -5,6 +5,12 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.myhelper.databinding.ActivityMainBinding
+import com.example.myhelper.Fragment.CustomerHomeFragment
+import com.example.myhelper.Fragment.CustomerBookingsFragment
+import com.example.myhelper.Fragment.CustomerProfileFragment
+import com.example.myhelper.FragmentWorker.ProviderHomeFragment
+import com.example.myhelper.FragmentWorker.ProviderEarningsFragment
+import com.example.myhelper.FragmentWorker.ProviderProfileFragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -59,5 +65,12 @@ class MainActivity : AppCompatActivity() {
             .replace(R.id.fragmentContainer, fragment)
             .commit()
         return true
+    }
+
+    fun navigate(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .addToBackStack(null)
+            .commit()
     }
 }

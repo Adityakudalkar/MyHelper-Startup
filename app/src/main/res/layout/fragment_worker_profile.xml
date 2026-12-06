@@ -1,14 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".FragmentWorker.WorkerProfileFragment">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <ImageButton android:id="@+id/btnProfBack" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Back" android:src="@drawable/ic_arrow_forward" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="20dp">
+            <TextView android:id="@+id/tvProfName" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvProfSkill" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary" android:textSize="14sp" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <RatingBar android:id="@+id/ratingProfile" style="?android:attr/ratingBarStyleSmall"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:isIndicator="true" android:numStars="5" android:stepSize="0.1" />
+                <TextView android:id="@+id/tvProfRating" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:textColor="@color/text_primary" android:textSize="13sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/tvProfVerified" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:text="✔ Documents verified" android:textColor="#16A34A"
+                android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvProfExperience" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textColor="@color/text_secondary" android:textSize="14sp" />
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnProfChat"
+                    style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="52dp"
+                    android:layout_weight="1" android:text="Chat" app:cornerRadius="12dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnProfBook"
+                    android:layout_width="0dp" android:layout_height="52dp" android:layout_marginStart="8dp"
+                    android:layout_weight="1" android:backgroundTint="@color/brand_primary" android:text="Book Now" app:cornerRadius="12dp" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnProfRate"
+                style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Rate this worker" />
 
-</FrameLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:text="Proof of work" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvProofDocs" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:text="Customer reviews" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvProfReviews" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

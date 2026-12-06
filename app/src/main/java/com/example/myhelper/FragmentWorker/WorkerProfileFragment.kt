@@ -1,60 +1,58 @@
 package com.example.myhelper.FragmentWorker
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
+import android.widget.RatingBar
+import android.widget.TextView
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.RecyclerView
+import com.example.myhelper.MainActivity
 import com.example.myhelper.R
+import com.example.myhelper.data.DummyData
+import com.example.myhelper.data.RowItem
+import com.example.myhelper.FragmentWorker.common.ChatFragment
+import com.example.myhelper.ui.common.RateWorkerDialog
+import com.example.myhelper.ui.common.RowAdapter
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+/** Customer views a worker: experience, uploaded proof documents, reviews. */
+class WorkerProfileFragment : Fragment(R.layout.fragment_worker_profile) {
 
-/**
- * A simple [Fragment] subclass.
- * Use the [WorkerProfileFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class WorkerProfileFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    companion object {
+        fun newInstance(workerId: String) = WorkerProfileFragment().apply {
+            arguments = Bundle().apply { putString("id", workerId) }
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_worker_profile, container, false)
-    }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val w = DummyData.workers.firstOrNull { it.id == arguments?.getString("id") } ?: return
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment WorkerProfileFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            WorkerProfileFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+        view.findViewById<TextView>(R.id.tvProfName).text = w.name
+        view.findViewById<TextView>(R.id.tvProfSkill).text = "${w.skill} • ${w.distanceKm} km away"
+        view.findViewById<RatingBar>(R.id.ratingProfile).rating = w.rating
+        view.findViewById<TextView>(R.id.tvProfRating).text = "${w.rating} (${w.reviews} reviews)"
+        view.findViewById<TextView>(R.id.tvProfVerified).visibility =
+            if (w.verified) View.VISIBLE else View.GONE
+        view.findViewById<TextView>(R.id.tvProfExperience).text = w.experience
+
+        val docs = mutableListOf(
+            RowItem("Brand Training Certificate", "Uploaded by worker", if (w.verified) "Verified" else "Pending"),
+            RowItem("Diploma Certificate", "Uploaded by worker", if (w.verified) "Verified" else "Pending")
+        )
+        view.findViewById<RecyclerView>(R.id.rvProofDocs).adapter = RowAdapter(docs)
+        view.findViewById<RecyclerView>(R.id.rvProfReviews).adapter =
+            RowAdapter(DummyData.reviews.toMutableList())
+
+        view.findViewById<View>(R.id.btnProfBack).setOnClickListener { parentFragmentManager.popBackStack() }
+        view.findViewById<View>(R.id.btnProfChat).setOnClickListener {
+            (requireActivity() as MainActivity).navigate(ChatFragment.newInstance(w.name))
+        }
+        view.findViewById<View>(R.id.btnProfBook).setOnClickListener {
+            // TODO: create booking in backend
+            Toast.makeText(requireContext(), "Request sent to ${w.name}", Toast.LENGTH_SHORT).show()
+        }
+        view.findViewById<View>(R.id.btnProfRate).setOnClickListener {
+            RateWorkerDialog.newInstance(w.name).show(childFragmentManager, "rate")
+        }
     }
 }
