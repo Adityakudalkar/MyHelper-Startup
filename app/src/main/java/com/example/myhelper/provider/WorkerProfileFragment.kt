@@ -1,4 +1,4 @@
-package com.example.myhelper.FragmentWorker
+package com.example.myhelper.provider
 
 import android.os.Bundle
 import android.view.View
@@ -11,7 +11,6 @@ import com.example.myhelper.MainActivity
 import com.example.myhelper.R
 import com.example.myhelper.data.DummyData
 import com.example.myhelper.data.RowItem
-import com.example.myhelper.FragmentWorker.common.ChatFragment
 import com.example.myhelper.ui.common.RateWorkerDialog
 import com.example.myhelper.ui.common.RowAdapter
 

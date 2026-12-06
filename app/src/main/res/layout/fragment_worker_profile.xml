@@ -1,51 +1,188 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-    <ImageButton android:id="@+id/btnProfBack" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="8dp"
-        android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Back" android:src="@drawable/ic_arrow_forward" />
-    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:paddingHorizontal="20dp">
-            <TextView android:id="@+id/tvProfName" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" />
-            <TextView android:id="@+id/tvProfSkill" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textColor="@color/text_secondary" android:textSize="14sp" />
-            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
-                <RatingBar android:id="@+id/ratingProfile" style="?android:attr/ratingBarStyleSmall"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:isIndicator="true" android:numStars="5" android:stepSize="0.1" />
-                <TextView android:id="@+id/tvProfRating" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp" android:textColor="@color/text_primary" android:textSize="13sp" />
-            </LinearLayout>
-            <TextView android:id="@+id/tvProfVerified" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="4dp" android:text="✔ Documents verified" android:textColor="#16A34A"
-                android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/tvProfExperience" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="4dp" android:textColor="@color/text_secondary" android:textSize="14sp" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" android:orientation="horizontal">
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnProfChat"
-                    style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="52dp"
-                    android:layout_weight="1" android:text="Chat" app:cornerRadius="12dp" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnProfBook"
-                    android:layout_width="0dp" android:layout_height="52dp" android:layout_marginStart="8dp"
-                    android:layout_weight="1" android:backgroundTint="@color/brand_primary" android:text="Book Now" app:cornerRadius="12dp" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnProfBack"
+        style="?attr/materialIconButtonStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/spacing_sm"
+        android:contentDescription="Back"
+        app:icon="@drawable/ic_back" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/spacing_lg">
+
+            <!-- Header: avatar + name + rating -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/screen_margin">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="@dimen/avatar_size"
+                    android:layout_height="@dimen/avatar_size"
+                    app:cardBackgroundColor="?attr/colorPrimaryContainer"
+                    app:cardCornerRadius="36dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_person"
+                        app:tint="?attr/colorOnPrimaryContainer" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_md"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvProfName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        android:textColor="?attr/colorOnSurface" />
+
+                    <TextView
+                        android:id="@+id/tvProfSkill"
+                        style="@style/Widget.MyHelper.CardBody"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <RatingBar
+                            android:id="@+id/ratingProfile"
+                            style="?android:attr/ratingBarStyleSmall"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:isIndicator="true"
+                            android:numStars="5"
+                            android:progressBackgroundTint="?attr/colorOutlineVariant"
+                            android:progressTint="?attr/colorPrimary"
+                            android:secondaryProgressTint="?attr/colorPrimary"
+                            android:stepSize="0.1" />
+
+                        <TextView
+                            android:id="@+id/tvProfRating"
+                            style="@style/Widget.MyHelper.CardBody"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_sm" />
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
-            <com.google.android.material.button.MaterialButton android:id="@+id/btnProfRate"
-                style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+
+            <!-- Verified chip + experience -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/tvProfVerified"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="Documents verified"
+                app:chipIcon="@drawable/ic_verified_user"
+                app:chipIconTint="?attr/colorPrimary" />
+
+            <TextView
+                android:id="@+id/tvProfExperience"
+                style="@style/Widget.MyHelper.CardBody"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_sm" />
+
+            <!-- Actions -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProfChat"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Chat"
+                    app:icon="@drawable/ic_chat" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProfBook"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_sm"
+                    android:layout_weight="1"
+                    android:text="Book now" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnProfRate"
+                style="?attr/borderlessButtonStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_margin"
                 android:text="Rate this worker" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-                android:text="Proof of work" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvProofDocs" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:nestedScrollingEnabled="false"
+            <com.google.android.material.divider.MaterialDivider
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm" />
+
+            <TextView
+                style="@style/Widget.MyHelper.SectionLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Proof of work" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvProofDocs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-                android:text="Customer reviews" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvProfReviews" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:nestedScrollingEnabled="false"
+            <TextView
+                style="@style/Widget.MyHelper.SectionLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Customer reviews" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvProfReviews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

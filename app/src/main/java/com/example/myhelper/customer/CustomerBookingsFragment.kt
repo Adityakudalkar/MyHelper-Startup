@@ -1,4 +1,4 @@
-package com.example.myhelper.Fragment
+package com.example.myhelper.customer
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
