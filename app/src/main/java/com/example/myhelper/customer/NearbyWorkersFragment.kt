@@ -1,60 +1,66 @@
-package com.example.myhelper.customer
+package com.example.myhelper.ui.customer
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.RecyclerView
+import com.example.myhelper.MainActivity
 import com.example.myhelper.R
+import com.example.myhelper.adapter.WorkerAdapter
+import com.example.myhelper.model.DummyData
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
+import kotlin.comparisons.compareBy
+import kotlin.getValue
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+class NearbyWorkersFragment : Fragment(R.layout.fragment_nearby_workers), OnMapReadyCallback {
 
-/**
- * A simple [Fragment] subclass.
- * Use the [NearbyWorkersFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class NearbyWorkersFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    companion object {
+        fun newInstance(service: String) = NearbyWorkersFragment().apply {
+            arguments = Bundle().apply { putString("service", service) }
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_nearby_workers, container, false)
+    private val service get() = arguments?.getString("service").orEmpty()
+    private val workers by lazy {
+        DummyData.workers.filter { it.skill == service }
+            .sortedWith(compareBy({ it.distanceKm }, { -it.rating }))
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment NearbyWorkersFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            NearbyWorkersFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        view.findViewById<TextView>(R.id.tvNearbyTitle).text = "Nearby $service"
+        view.findViewById<View>(R.id.btnNearbyBack).setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
+        view.findViewById<RecyclerView>(R.id.rvWorkers).adapter = WorkerAdapter(workers) { w ->
+            (requireActivity() as? MainActivity)?.navigate(WorkerProfileFragment.newInstance(w.id))
+        }
+
+        val mapFragment = childFragmentManager.findFragmentById(R.id.mapFragment) as? SupportMapFragment
+        mapFragment?.getMapAsync(this)
+    }
+
+    override fun onMapReady(map: GoogleMap) {
+        map.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(18.5204, 73.8567), 13f))
+        workers.forEach { w ->
+            map.addMarker(
+                MarkerOptions()
+                    .position(LatLng(w.lat, w.lng))
+                    .title(w.name)
+                    .snippet("★ ${w.rating} • ${w.distanceKm} km")
+            )?.tag = w.id
+        }
+        map.setOnInfoWindowClickListener { marker ->
+            (marker.tag as? String)?.let { workerId ->
+                (requireActivity() as? MainActivity)?.navigate(WorkerProfileFragment.newInstance(workerId))
             }
+        }
     }
 }
